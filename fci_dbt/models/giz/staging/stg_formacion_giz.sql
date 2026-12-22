@@ -17,13 +17,12 @@ select
     safe_cast(trim(Nombre_Diploma_Habilidades_para_el_trabajo) as int64) as total_habilidades_socioemocionales,
     safe_cast(trim(Nombre_del_curso_T_cnico) as int64) as total_habilidades_tecnicas,
     case 
-        when safe_cast(trim(cumplimiento_global) as int64) >= 70 
+        when safe_cast(trim(cumplimiento_global) as int64) >= 70
+          or lower(trim(Formaci_n_Completadas)) in ('si', 'sí', 'true')
             then 'si'
         when safe_cast(trim(cumplimiento_global) as int64) is null 
             then 'Sin iniciar formación'
-        when safe_cast(trim(cumplimiento_global) as int64) < 70 
-            then 'no'
-        else 'En proceso de formación'
+        else 'no'
     end as formacion_completada,
 
     -- calidad diplomas
