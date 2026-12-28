@@ -561,6 +561,20 @@ MODULES_RUTA_MUJER = {
         "Dispersion_formacion_check", "Dispersion_colocacion_check",
         "Entidad_Bancaria",
     ],
+    # Servicios prestados a empresas en Ruta Mujer (diagnóstico, plan de acción, análisis de vacantes).
+    # No tiene campo Corte en Zoho (histórico desde sep-2026 = Corte 2).
+    # Typo de Zoho usado tal cual: Nombre_de_Nombre_de_la_empresala_empresa_1.
+    "Servicios_Empresariales_RutaM": [
+        "Name", "Created_Time", "Modified_Time", "Owner", "Record_Status__s",
+        "Empresa",
+        "Nombre_de_Nombre_de_la_empresala_empresa_1",
+        "Tipo_de_servicio",
+        "Fecha_del_servicio",
+        "Observaciones",
+        "Ciudad",
+        "Departamento",
+        "Sector_econ_mico",
+    ],
 }
 
 PROJECT_ID = "zoho-bq-pipeline-492116"

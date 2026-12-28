@@ -1,0 +1,63 @@
+version: 2
+models:
+  - name: fct_servicios_empresariales_rm
+    description: >
+      Un servicio prestado a empresa por fila (id de Servicios_Empresariales_RutaM),
+      cruzado con Pre_registro_Empresarial para NIT y atributos canónicos.
+      Incluye la primera fecha histórica de servicio por empresa para identificar
+      empresas nuevas del mes y los servicios recibidos en su mes de ingreso.
+    columns:
+      - name: id
+        description: Identificador único del servicio en Zoho.
+        tests:
+          - unique:
+              config:
+                severity: warn
+          - not_null:
+              config:
+                severity: warn
+      - name: nit_empresa
+        description: NIT canónico de la empresa atendida (llave para DISTINCTCOUNT de empresas).
+        tests:
+          - not_null:
+              config:
+                severity: warn
+      - name: corte
+        description: Cohorte del servicio (corte 2).
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['corte 2']
+              config:
+                severity: warn
+          - relationships:
+              arguments:
+                to: ref('dim_corte_rm')
+                field: corte
+              config:
+                severity: warn
+      - name: tipo_servicio_display
+        description: Tipo de servicio con prefijo numérico para ordenar en visuales.
+        tests:
+          - accepted_values:
+              arguments:
+                values:
+                  - '1. Diagnóstico empresarial'
+                  - '2. Plan de acción'
+                  - '3. Análisis de vacantes'
+              config:
+                severity: warn
+      - name: fecha_evento
+        description: Fecha del servicio (con fallback a created_time); DATE para relacionar con Calendario[Date].
+        tests:
+          - not_null:
+              config:
+                severity: warn
+      - name: condicion_empresa_mes
+        description: Segmentador texto ('Nueva en el mes' / 'Recurrente') según el primer mes histórico de atención de la empresa.
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['Nueva en el mes', 'Recurrente']
+              config:
+                severity: warn
