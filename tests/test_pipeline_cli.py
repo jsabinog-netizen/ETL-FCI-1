@@ -45,7 +45,7 @@ class PipelineCliTest(unittest.TestCase):
         extract.assert_not_called();load.assert_not_called();dbt.assert_not_called()
 
     def test_standalone_entrypoints_pass_chosen_project(self):
-        root=Path(__file__).resolve().parent
+        root=Path(__file__).resolve().parent.parent
         for file,call in [('extractor.py','run_extraction'),('loader.py','run_load')]:
             tree=ast.parse((root/file).read_text(encoding='utf-8'))
             block=tree.body[-1]
@@ -66,7 +66,8 @@ class PipelineCliTest(unittest.TestCase):
             response.json.return_value={'data':[{'id':str(i)}],'info':{'more_records':i==1}}
             pages.append(response)
         auth=MagicMock();auth.get_header.side_effect=lambda:{'Authorization':'fake'}
-        with patch('extractor.os.makedirs'),patch('extractor.os.path.exists',return_value=False), \
+        with patch.object(extractor,'validate_module_fields'), \
+             patch('extractor.os.makedirs'),patch('extractor.os.path.exists',return_value=False), \
              patch('builtins.open',mock_open()),patch('extractor.requests.get',side_effect=pages) as get:
             rows=extractor.extract_module(auth,'Transferencia',['Modified_Time'],since=since)
         self.assertEqual(rows,[{'id':'1'},{'id':'2'}])
@@ -79,7 +80,8 @@ class PipelineCliTest(unittest.TestCase):
     def test_full_refresh_has_no_time_filter(self):
         auth=MagicMock();auth.get_header.return_value={}
         response=MagicMock(status_code=204)
-        with patch('extractor.os.makedirs'),patch('extractor.os.path.exists',return_value=False), \
+        with patch.object(extractor,'validate_module_fields'), \
+             patch('extractor.os.makedirs'),patch('extractor.os.path.exists',return_value=False), \
              patch('builtins.open',mock_open()),patch('extractor.requests.get',return_value=response) as get:
             self.assertEqual(extractor.extract_module(auth,'Transferencia',[],since=None),[])
         self.assertNotIn('If-Modified-Since',get.call_args.kwargs['headers'])

@@ -34,6 +34,8 @@ output/
 gcp-credentials.json
 logs/
 get_fields_giz.py
+ETL/
+.venv/
 ETL-FCI/
 FCI.code-workspace
 FCS.code-workspace
