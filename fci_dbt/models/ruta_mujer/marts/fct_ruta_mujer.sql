@@ -215,8 +215,13 @@ with orientacion as (
         r.es_jefe_hogar,
         r.personas_a_cargo,
         r.ha_recibido_subsidio_gobierno,
-        r.tipo_de_discapacidad,
-        r.cuenta_con_documento_discapacidad,
+        coalesce(
+            case when nullif(o.tipo_de_discapacidad, '') not in ('no aplica', 'ninguna', 'no', 'none', 'nan') then o.tipo_de_discapacidad end,
+            case when nullif(r.tipo_de_discapacidad, '') not in ('no aplica', 'ninguna', 'no', 'none', 'nan') then r.tipo_de_discapacidad end,
+            nullif(o.tipo_de_discapacidad, ''),
+            nullif(r.tipo_de_discapacidad, '')
+        ) as tipo_de_discapacidad,
+        coalesce(nullif(o.acredita_discapacidad, ''), nullif(r.cuenta_con_documento_discapacidad, '')) as cuenta_con_documento_discapacidad,
         r.autoriza_uso_datos_personales,
         r.autoriza_cambio_prestador,
 
@@ -275,6 +280,13 @@ select *,
               and tiene_alguna_de_estas_responsabilidades_de_cuidado not in ('no', 'ninguna', '')
          then 'Sí' else 'No' end as tiene_cuidado_txt,
     case when tiene_hijos in ('si', 'sí', 'true') then 'Sí' else 'No' end as tiene_hijos_txt,
+    case
+        when tipo_de_discapacidad is null or trim(tipo_de_discapacidad) in ('', 'nan', 'none')
+            then 'Sin información'
+        when tipo_de_discapacidad in ('no aplica', 'ninguna', 'no')
+            then 'No'
+        else 'Sí'
+    end as tiene_discapacidad_txt,
 
     -- ── Jerarquía territorial: Bogotá (por localidades) vs Otros Municipios ──
     case

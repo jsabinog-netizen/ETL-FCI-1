@@ -14,8 +14,8 @@ select
     case
         when safe_cast(`Edad` as int64) between 18 and 28 then '18-28'
         when safe_cast(`Edad` as int64) between 29 and 35 then '29-35'
-        when safe_cast(`Edad` as int64) between 36 and 45 then '36-45'
-        when safe_cast(`Edad` as int64) >= 46 then '46 o más'
+        when safe_cast(`Edad` as int64) between 36 and 49 then '36-49'
+        when safe_cast(`Edad` as int64) >= 50 then '50 o más'
         else null
     end as rango_joven,
     lower(trim(`Tipo_de_documento`)) as tipo_de_documento,

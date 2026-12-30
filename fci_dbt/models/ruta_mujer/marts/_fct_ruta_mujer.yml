@@ -174,6 +174,29 @@ models:
             values: ['Sí', 'No']
           config:
             severity: warn
+  - name: rango_joven
+    description: >
+      Agrupación etaria alineada con proyectos de Empleo ('18-28' jóvenes, '29-35', '36-49', '50 o más').
+    tests:
+      - accepted_values:
+          arguments:
+            values: ['18-28', '29-35', '36-49', '50 o más']
+          config:
+            severity: warn
+  - name: tipo_de_discapacidad
+    description: >
+      Tipo de discapacidad reportado por la participante, consolidando Orientación e Inscripción
+      (prioriza cualquier discapacidad declarada sobre 'no aplica').
+  - name: tiene_discapacidad_txt
+    description: >
+      Indicador para segmentadores y gráficos ('Sí' / 'No' / 'Sin información') según si
+      la participante reporta alguna condición de discapacidad en Orientación o Inscripción.
+    tests:
+      - accepted_values:
+          arguments:
+            values: ['Sí', 'No', 'Sin información']
+          config:
+            severity: warn
   - name: region_territorial
     description: >
       Jerarquía territorial nivel 1: '1. Bogotá D.C.' si el municipio contiene 'bogotá' o

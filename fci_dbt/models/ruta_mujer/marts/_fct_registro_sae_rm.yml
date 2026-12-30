@@ -45,4 +45,4 @@ models:
   - name: contruccion_de_concepto_de_entrevista
     description: Construcción de concepto de entrevista emitido en orientación o psicosocial.
   - name: rango_joven
-    description: Agrupación de edad ('18-28', '29-35', '36-45', '46 o más').
+    description: Agrupación de edad ('18-28', '29-35', '36-49', '50 o más').

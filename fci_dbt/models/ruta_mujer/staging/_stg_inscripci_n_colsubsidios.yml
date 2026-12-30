@@ -34,3 +34,11 @@ models:
     description: Enlace al documento de tratamiento de datos personales.
   - name: certificado_discapacidad_url
     description: Enlace o certificado acreditativo de discapacidad.
+  - name: rango_joven
+    description: Agrupación etaria ('18-28' jóvenes, '29-35', '36-49', '50 o más').
+    tests:
+    - accepted_values:
+        arguments:
+          values: ['18-28', '29-35', '36-49', '50 o más']
+        config:
+          severity: warn
